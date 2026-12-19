@@ -19,24 +19,6 @@ export const profile = {
     'I combine quantitative research with experience in sports business, venue finance, and data management. My work includes statistical modeling, an NBA player-performance and salary study, and communicating analytical findings. I use SQL, Python, R, Tableau, and Excel to investigate questions and explain results with their assumptions and limitations.',
 } as const;
 
-export const highlights = [
-  {
-    value: '4',
-    label: 'works in progress',
-    detail: 'Across AI, immersive technology, and digital behavior.',
-  },
-  {
-    value: '2',
-    label: 'MIS courses',
-    detail: 'Foundations of Information Systems and Database Management.',
-  },
-  {
-    value: '2025–26',
-    label: 'ICIS service',
-    detail: 'Volunteer and reviewer roles for the information systems community.',
-  },
-] as const;
-
 export const researchThemes = [
   {
     number: '01',
@@ -231,19 +213,6 @@ export const service = [
     role: 'Professional affiliation',
     organization: 'Association for Information Systems',
   },
-] as const;
-
-export const methodsAndTools = [
-  'Advanced Excel',
-  'RStudio',
-  'Python in Google Colab',
-  'SQL',
-  'Tableau',
-  'MS Access',
-  'Teradata SQL Assistant',
-  'ERDPlus',
-  'SAP Business Objects Analysis',
-  'SAP BEx Query Designer',
 ] as const;
 
 // Keep future announcements here. No public news items were provided in the CV.

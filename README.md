@@ -11,7 +11,7 @@ Live website: https://wang-steven-liao-academic.stevenl960823.chatgpt.site
 - `app/page.tsx`: responsive homepage and reusable presentation components.
 - `app/globals.css`: shared navy/cyan theme and responsive styles.
 
-The project section has an existing NBA salary/performance study with supporting materials pending, and four explicitly proposed project briefs. Update `existingStudy` and `projectBriefs` in `data/portfolio.ts` as evidence becomes available. `portfolioProjects` remains empty until full artifacts and findings are reviewed; adding an entry displays the completed case study. Include a question, verified finding, data disclosure, and working code/dashboard links.
+The project section has an existing NBA salary/performance study with supporting materials pending, and four explicitly proposed project briefs. Update `existingStudy` and `projectBriefs` in `data/portfolio.ts` as evidence becomes available. `portfolioProjects` remains empty until full artifacts and findings are reviewed; adding an entry displays the completed case study. Include a question, verified finding, public/synthetic-data disclosure, and working code/dashboard links. Label course or team work accurately, identify individual contributions, respect dataset and client permissions, and do not list planned projects as completed work.
 
 ## Develop
 
