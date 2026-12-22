@@ -12,11 +12,11 @@ export const profile = {
   github: 'https://github.com/stevenl0823',
   cvDownload: '/wang-liao-cv.docx',
   resumeDownload: '/wang-liao-resume.pdf',
-  sourceCode: 'https://github.com/stevenl0823/personal_website',
+  sourceCode: 'https://github.com/stevenl0823/Steven_personal_website',
   tagline:
     'Business analytics · Sports analytics · Data analytics',
   introduction:
-    'I combine quantitative research with experience in sports business, venue finance, and data management. My work includes statistical modeling, an NBA player-performance and salary study, and communicating analytical findings. I use SQL, Python, R, Tableau, and Excel to investigate questions and explain results with their assumptions and limitations.',
+    'I’m a PhD candidate in Management Information Systems at the University of Memphis. I study how people search for information and use digital platforms. My work in sports ranges from arena finance to building tools that match players and track training.',
 } as const;
 
 export const researchThemes = [

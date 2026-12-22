@@ -1,88 +1,70 @@
-// Add full case studies only after source artifacts and findings are reviewed.
-export type PortfolioProject = {
+import { profile } from './profile';
+
+// Only public repositories belong in this catalog. Keep team contributions explicit.
+export type Project = {
+  id: string;
+  category: string;
   title: string;
-  context: 'Independent project' | 'Course project' | 'Research project';
-  question: string;
-  finding: string;
-  dataDisclosure: string;
-  codeUrl?: string;
-  dashboardUrl?: string;
+  description: string;
+  stack: string[];
+  repo: string;
+  links: { label: string; href: string }[];
 };
 
-export const portfolioProjects: PortfolioProject[] = [];
+export const rally: Project = {
+  id: 'rally-and-rep',
+  category: 'Sports matchmaking',
+  title: 'Rally & Rep',
+  description: 'Players can find a partner for basketball, golf, pickleball or a gym session. The app filters out incompatible schedules, ranks the remaining matches and estimates how busy a venue is from voluntary check-ins.',
+  stack: ['Python', 'FastAPI', 'PostgreSQL'],
+  repo: profile.github + '/sports_buddy_find',
+  links: [{ label: 'Try Rally & Rep', href: 'https://stevenl0823.github.io/sports_buddy_find/' }],
+};
+
+export const projects: Project[] = [
+  {
+    id: 'fitadapt',
+    category: 'Training analytics',
+    title: 'FitAdapt',
+    description: 'Five daily ratings and recent workouts guide the next session. The progress view shows weekly activity, completion rates and sets by muscle group. Court & Course, a second planner in Chinese, uses past sets to suggest weights and reps.',
+    stack: ['JavaScript', 'SVG', 'Local storage'],
+    repo: profile.github + '/workout-app',
+    links: [
+      { label: 'Try FitAdapt', href: 'https://stevenl0823.github.io/workout-app/' },
+      { label: 'Court & Course · 中文', href: 'https://stevenl0823.github.io/workout-app/fitness-planner.html?view=plan' },
+    ],
+  },
+  {
+    id: 'report-search',
+    category: 'Information retrieval',
+    title: 'AI report search',
+    description: 'This local search tool finds passages across six reports on AI and software work. Readers can check the source pages for each answer and change the passage length to see how it affects retrieval.',
+    stack: ['Python', 'Streamlit', 'TF-IDF'],
+    repo: profile.github + '/chatbot_soft_dev',
+    links: [
+      { label: 'Run locally', href: profile.github + '/chatbot_soft_dev#run-it' },
+      { label: 'Evaluation cases', href: profile.github + '/chatbot_soft_dev/blob/main/test_cases.json' },
+    ],
+  },
+  {
+    id: 'festival',
+    category: 'University of Memphis · Team project',
+    title: 'Mid-South Lunar New Year Festival',
+    description: 'I worked on a nine-language festival site with three classmates. I added Traditional Chinese and Thai support, corrected how the chatbot answers venue questions and made each festival day a separate calendar entry.',
+    stack: ['React', 'JavaScript', 'Localization'],
+    repo: 'https://github.com/alexorr2142-sudo/midsouthlunar',
+    links: [
+      { label: 'Visit festival site', href: 'https://alexorr2142-sudo.github.io/midsouthlunar/' },
+      { label: 'My contribution', href: 'https://github.com/alexorr2142-sudo/midsouthlunar/commit/94f150d77d98a540cf0605d5111892f602d0adff' },
+    ],
+  },
+];
 
 export const existingStudy = {
-  title: 'NBA Player Performance & Salary',
-  status: 'Existing study · portfolio materials pending',
+  title: 'NBA player performance and salary',
   dates: 'April – May 2022',
-  description:
-    'Independent study using Python in Google Colab to examine player performance and annual salary in the 2019–2020 NBA season.',
-  question: 'How does NBA player performance relate to annual salary?',
-  contribution:
-    'Conducted the analysis as an independent researcher. The study is documented in my résumé; the original notebook, data sources, and findings have not yet been added to this portfolio.',
-  tags: ['Sports analytics', 'Python', 'Google Colab', 'NBA'],
-  materials: [
-    'Original notebook and reproducible analysis steps',
-    'Performance metrics, salary source, and player matching rules',
-    'Two or three charts with the actual findings',
-    'Interpretation, limitations, and a basketball decision takeaway',
-  ],
+  description: 'I used Python in Google Colab to examine how player performance related to annual salary in the 2019–20 NBA season.',
 } as const;
-
-export const projectBriefs = [
-  {
-    title: 'Sports Ticketing & Revenue Intelligence',
-    category: 'Business analytics',
-    question:
-      'Which events, sales windows, and customer segments should a venue team prioritize?',
-    tools: ['SQL', 'Tableau', 'Excel'],
-    materials: [
-      'Public or clearly labeled synthetic ticket transactions and a data dictionary',
-      'SQL data model, reusable queries, and revenue reconciliation checks',
-      'Dashboard covering sales pace, sell-through, net revenue, and customer segments',
-      'A short pricing or marketing recommendation supported by the analysis',
-    ],
-  },
-  {
-    title: 'Customer Retention & Experiment Evaluation',
-    category: 'Product analytics',
-    question:
-      'Does a product or campaign change improve customer outcomes enough to justify rollout?',
-    tools: ['SQL', 'Python / R', 'Statistical analysis'],
-    materials: [
-      'Funnel and cohort definitions with SQL queries',
-      'Public experiment data or a clearly labeled simulation',
-      'Experiment design, sample-size reasoning, effect sizes, and uncertainty',
-      'A launch, iterate, or stop recommendation with business guardrails',
-    ],
-  },
-  {
-    title: 'Demand Forecasting & Model Evaluation',
-    category: 'Data science',
-    question:
-      'Can an event-demand forecast improve on a simple baseline and support planning?',
-    tools: ['Python / R', 'Forecasting', 'Model validation'],
-    materials: [
-      'Documented historical data and a clear forecast horizon',
-      'Time-based training and test sets with leakage checks',
-      'A baseline, model comparison, error metrics, and diagnostic charts',
-      'Reproducible code and an explanation of decision implications and limitations',
-    ],
-  },
-  {
-    title: 'Data Quality & Reporting Pipeline',
-    category: 'Data analytics',
-    question:
-      'How can messy records be transformed into reliable reporting tables?',
-    tools: ['SQL', 'Python', 'Data validation'],
-    materials: [
-      'Public or synthetic raw records and a data dictionary',
-      'Documented cleaning, joining, and transformation rules',
-      'Before-and-after quality checks and automated validation',
-      'Reusable reporting tables, code, and a concise explanation of the workflow',
-    ],
-  },
-] as const;
 
 export const selectedExperience = [
   {
@@ -112,7 +94,7 @@ export const selectedExperience = [
     description:
       'Hands-on experience cleaning and processing client data and maintaining donor records in a sports organization.',
     contribution:
-      'Transferred, cleaned, and processed records in Excel and updated Raiser’s Edge for the Annual Giving Manager; supported fundraising programs.',
+      'Cleaned and transferred records in Excel and updated Raiser’s Edge for the Annual Giving Manager to support fundraising programs.',
     tags: ['Excel', 'Data cleaning', 'Raiser’s Edge'],
   },
   {
@@ -122,7 +104,7 @@ export const selectedExperience = [
     description:
       'Student consulting experience on U.S. Soccer Federation and CONCACAF strategy, alongside a separate information systems consulting engagement.',
     contribution:
-      'Contributed to sport marketing and event planning recommendations; led the information systems portion of a separate consulting team.',
+      'Contributed to sport marketing and event planning recommendations and led the information systems portion of a separate consulting project.',
     tags: ['Sport management', 'Business strategy', 'IS strategy'],
   },
 ] as const;
